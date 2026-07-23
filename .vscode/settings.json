@@ -1,4 +1,8 @@
 {
+    "workbench.colorTheme": "Tomorrow Night Blue",
+
+    "python.analysis.indexing": false,
+
     "files.watcherExclude": {
         "**/__pycache__/**": true,
         "**/.ipynb_checkpoints/**": true,

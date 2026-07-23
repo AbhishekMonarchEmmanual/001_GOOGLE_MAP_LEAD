@@ -42,4 +42,5 @@ class GoogleMapsScraper():
         dictionary,scroll_file_path = await extraction.start_extraction()
         csvfilewriter = CSVFILEWRITER(csvfilewriterconfig=self.csvwriterconfig,logger=self.logger)
         csv_writer_artifact= csvfilewriter.csv_file_writer(dictionary)
+        self.logger.logger.info("ENDED THE COMPLETE TASK CSV CREATED PATH : {csv_writer_artifact}")
         return csv_writer_artifact

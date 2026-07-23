@@ -59,7 +59,7 @@ class EXTRACTION:
                     
                 except Exception as e:
                     self.logger.logger.error(ScraperException(error=e,error_details=sys))
-                    raise ScraperException(error=e, error_details=sys)
+                    businesses['Name'] = 'NA'
                 #RATINGS
                 try:
                     self.logger.logger.info(f"RATING RXTRACTION BEGINES")
@@ -72,7 +72,7 @@ class EXTRACTION:
                     self.logger.logger.info(f"business name : {businesses['Name']} and buisness rating : {businesses['Rating']} ")
                 except Exception as e :
                     self.logger.logger.error(ScraperException(error= e, error_details=sys))
-                    raise ScraperException(error=e,error_details=sys)
+                    businesses['Rating'] = 'NA'
                 #Reviews
                 try:
                     reviews_locator = card.locator(REVIEWS_CARD_LOCATOR)
@@ -91,7 +91,7 @@ class EXTRACTION:
                     self.logger.logger.info(f"Reviews    -> {businesses['Name']} | {businesses['Reviews']}")
                 except Exception as e :
                     self.logger.logger.error(ScraperException(error=e,error_details=sys))
-                    raise ScraperException(error = e, error_details = sys) 
+                    businesses['Reviews'] = 'NA' 
                 
                 # ---------------- Details ----------------
         
@@ -152,7 +152,9 @@ class EXTRACTION:
 
                 except Exception as e:
                     self.logger.logger.error(ScraperException(error=e, error_details= sys))
-                    raise ScraperException(error=e, error_details=sys)
+                    businesses['Address'] = 'NA'
+                    businesses['Category'] = 'NA'
+                    businesses['Status'] = 'NA'
                 # ATTRIBUTES
                 self.logger.logger.info(f'Attributes')
                 try:
@@ -176,7 +178,7 @@ class EXTRACTION:
                     self.logger.logger.info(f"Attributes done -> {businesses['Name']}| {businesses['Attributes']}")
                 except Exception as e:
                     self.logger.logger.error(ScraperException(error=e, error_details=sys))
-                    raise ScraperException(error=e,error_details=sys)
+                    businesses['Attributes'] = 'NA'
 
                 #PHONE
                 self.logger.logger.info(f"PHONE NUMBER EXTRACTION")
@@ -190,7 +192,7 @@ class EXTRACTION:
                     self.logger.logger.info(f"Phone number extracted {businesses['Name']} | {businesses['Phone']}")
                 except Exception as e:
                     self.logger.logger.error(ScraperException(e,sys))
-                    raise ScraperException(e,sys)
+                    businesses['Phone'] = 'NA'
                 
                 # Website 
                 self.logger.logger.info(f"WEBSITE EXTRACTION")
@@ -204,7 +206,7 @@ class EXTRACTION:
                     self.logger.logger.info(f"{businesses['Name']} | {businesses['Website']}")
                 except Exception as e:
                     self.logger.logger.error(ScraperException(e,sys))
-                    raise ScraperException(e,sys)
+                    businesses['Website'] = 'NA'
                 self.logger.logger.info("VISIT SITE EXTRACTION")
 
                 try:
@@ -228,7 +230,7 @@ class EXTRACTION:
 
                 except Exception as e:
                     self.logger.logger.error(ScraperException(e, sys))
-                    raise ScraperException(e, sys)
+                    businesses['Visit Site'] = 'NA'
                 
                 self.logger.logger.info("BOOK ONLINE EXTRACTION")
 
@@ -247,21 +249,42 @@ class EXTRACTION:
 
                 except Exception as e:
                     self.logger.logger.error(ScraperException(e, sys))
-                    raise ScraperException(e, sys)
+                    businesses['Book Online'] = 'NA'
 
                 business.append(businesses)
-                self.logger.logger.info(f"DICTIONARY CREATED")
+                self.logger.logger.info(f"DICTIONARY APPENDED")
+                self.logger.logger.info(f'CHECK processed : {processed}, current_cards{current_cards}')
                 processed = current_cards
+                self.logger.logger.info(f'making current cards and processed equal CHECK processed : {processed}, current_cards{current_cards}')
+            #BREAK SCRIPT
             end = self.page.locator(
                 "text=You've reached the end of the list."
-                
             )
-            if await end.count() > 0:
-                self.logger.logger.info(f"REACHED END OF LIST {i}")
+
+            try:
+                if await end.count() > 0:
+                    self.logger.logger.info("Reached end of list")
+                    break
+
+            except Exception as e:
+                self.logger.logger.warning(
+                    f"Unable to check end of list: {e}"
+                )
                 break
             #SCROLL
             self.logger.logger.info(f"SCROLL {i}")
-            before,after = await scroll_once(page=self.page,card=cards,feed=feeds)
+            try:
+                before, after = await scroll_once(
+                    page=self.page,
+                    card=cards,
+                    feed=feeds
+                )
+
+            except Exception as e:
+                self.logger.logger.warning(
+                    f"Scrolling interrupted. Stopping extraction gracefully. :{e}"
+                )
+                break
             create_dir(self.scroll_folder_path)
             await write_scroll_log(before = before, after = after, path= self.scroll_file_name)
         self.logger.logger.info(f"RETURNING THE BUISNESS")
