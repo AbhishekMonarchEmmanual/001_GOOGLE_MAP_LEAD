@@ -1,0 +1,40 @@
+{
+    "files.watcherExclude": {
+        "**/__pycache__/**": true,
+        "**/.ipynb_checkpoints/**": true,
+        "**/artifacts/**": true,
+        "**/.pytest_cache/**": true,
+        "**/.mypy_cache/**": true,
+        "**/.ruff_cache/**": true,
+        "**/.tox/**": true,
+        "**/htmlcov/**": true,
+        "**/dist/**": true,
+        "**/build/**": true
+    },
+
+    "search.exclude": {
+        "**/__pycache__": true,
+        "**/.ipynb_checkpoints": true,
+        "**/artifacts": true,
+        "**/.pytest_cache": true,
+        "**/.mypy_cache": true,
+        "**/.ruff_cache": true,
+        "**/.tox": true,
+        "**/htmlcov": true,
+        "**/dist": true,
+        "**/build": true
+    },
+
+    "python.analysis.exclude": [
+        "**/__pycache__",
+        "**/.ipynb_checkpoints",
+        "**/artifacts",
+        "**/.pytest_cache",
+        "**/.mypy_cache",
+        "**/.ruff_cache",
+        "**/.tox",
+        "**/htmlcov",
+        "**/dist",
+        "**/build"
+    ]
+}
