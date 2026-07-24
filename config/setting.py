@@ -62,8 +62,10 @@ PHONE_LOCATOR = ".UsdlK"
 WEBSITE_LOCATOR = 'a[data-value="Website"]'
 VISIT_SITE_LOCATOR = 'a:has-text("Visit site")'
 BOOK_ONLINE_LOCATOR = 'a:has-text("Book online")'
+FEATURES_LOCATOR = ".qty3Ue"
 SCROLL_LOG_FOLDER_NAME = "SCROLLS"
 SCROLL_FILE_NAME = "Scroll.md"
+
 
 #==========================================================
 # Extraction Configuration

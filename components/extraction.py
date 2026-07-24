@@ -132,23 +132,14 @@ class EXTRACTION:
                 # ---------------- Status ----------------
 
                     if len(details) >= 4:
-
-                        bottom = [
-                            x.strip()
-                            for x in details[3].split("·")
-                            if x.strip()
-                        ]
-
-                        if len(bottom) > 0:
-                            businesses['Status'] = bottom[0]
-                        else:
-                            businesses['Status'] = 'NA'
+                        businesses['Status'] = " | ".join(x.strip() for x in details[3:] if x.strip())
+                        
+                        
 
                     else:
-
                         businesses['Status'] = 'NA'
-                        self.logger.logger.info(f"Details done ->  {businesses['Name']} | {businesses['Category']}  {businesses['Address']} {businesses['Status']}"
-                    )
+
+
 
                 except Exception as e:
                     self.logger.logger.error(ScraperException(error=e, error_details= sys))
@@ -239,6 +230,8 @@ class EXTRACTION:
 
                     if await book_online_locator.count() > 0:
                         href = await book_online_locator.first.get_attribute("href")
+                        if href :
+                            href = href.split("?")[0]
                         businesses["Book Online"] = href if href else "NA"
                     else:
                         businesses["Book Online"] = "NA"
@@ -250,7 +243,79 @@ class EXTRACTION:
                 except Exception as e:
                     self.logger.logger.error(ScraperException(e, sys))
                     businesses['Book Online'] = 'NA'
+                #FEATURES
+                self.logger.logger.info("Features")
 
+                try:
+
+                    features = await card.evaluate("""
+                    (card) => {
+
+                        return [...card.querySelectorAll(".qty3Ue")]
+                            .map(x => x.innerText.trim())
+                            .filter(x => x);
+
+                    }
+                    """)
+
+                    if features:
+                        businesses["Features"] = " | ".join(features)
+
+                    else:
+                        businesses["Features"] = "NA"
+
+                    self.logger.logger.info(
+                        f"Features done -> {businesses['Name']} | {businesses['Features']}"
+                    )
+
+                except Exception as e:
+
+                    self.logger.logger.error(
+                        ScraperException(error=e, error_details=sys)
+                    )
+
+                    businesses["Features"] = "NA"
+                    
+                self.logger.logger.info("Action URLs")
+                #ACTIONS
+                try:
+
+                    actions = await card.evaluate("""
+                    (card) => {
+
+                        return [...card.querySelectorAll(".qty3Ue a")]
+                            .map(x => x.href)
+                            .filter(x => x);
+
+                    }
+                    """)
+                    
+                    actions = [url.split("?")[0] for url in actions]
+                    if len(actions) >= 1:
+                        businesses["Action URL 1"] = actions[0]
+                    else:
+                        businesses["Action URL 1"] = "NA"
+
+                    if len(actions) >= 2:
+                        businesses["Action URL 2"] = actions[1]
+                    else:
+                        businesses["Action URL 2"] = "NA"
+
+                    self.logger.logger.info(
+                        f"Action URLs done -> {businesses['Name']} | "
+                        f"{businesses['Action URL 1']} | "
+                        f"{businesses['Action URL 2']}"
+                    )
+
+                except Exception as e:
+
+                    self.logger.logger.error(
+                        ScraperException(error=e, error_details=sys)
+                    )
+
+                    businesses["Action URL 1"] = "NA"
+                    businesses["Action URL 2"] = "NA"
+                                
                 business.append(businesses)
                 self.logger.logger.info(f"DICTIONARY APPENDED")
                 self.logger.logger.info(f'CHECK processed : {processed}, current_cards{current_cards}')

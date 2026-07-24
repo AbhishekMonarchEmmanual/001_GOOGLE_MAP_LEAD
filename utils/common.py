@@ -73,5 +73,8 @@ def create_empty_buisness_dictionary():
         "Phone": "NA",
         "Website": "NA",
         "Visit Site" : "NA",
-        "Book Online": "NA"  
+        "Book Online": "NA",
+        "Features": "NA",
+        "Action URL 1": "NA",
+        "Action URL 2": "NA"  
     }
