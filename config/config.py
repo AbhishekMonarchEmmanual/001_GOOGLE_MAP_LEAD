@@ -68,11 +68,17 @@ class EXTRATIONCONFIG:
         self.projectconfig = projectconfig
         self.scroll_folder_path = Path.joinpath(self.projectconfig.RUN_ARTIFACT_DIR, SCROLL_LOG_FOLDER_NAME)
         self.scroll_file_name = Path.joinpath(self.scroll_folder_path,SCROLL_FILE_NAME)
-        
-
+#____________________________________________________________________________________________________________
+#Special_Extraction
+#____________________________________________________________________________________________________________     
+class SPECIALEXTRACTIONCONFIG:
+    def __init__(self, projectconfig=PROJECTCONFIG):
+        self.projectconfig = projectconfig
+        self.scroll_folder_path = Path.joinpath(self.projectconfig.RUN_ARTIFACT_DIR,SPECIAL_SCROLL_LOG_FOLDER)
+        self.scroll_file_name = Path.joinpath(self.scroll_folder_path,SPECIAL_SCROLL_FILE_NAME)
 #_____________________________________________________________________________________________________________        
 #CSV_FILE_WRITER
-#__________________________________________________________________________________________________________    
+#_____________________________________________________________________________________________________________    
 class CSVFILEWRITERCONFIG:
     def __init__(self,projectconfig:PROJECTCONFIG,query):
         self.projectconfig = projectconfig

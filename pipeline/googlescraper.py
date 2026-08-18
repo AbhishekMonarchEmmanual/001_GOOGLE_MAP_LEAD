@@ -11,7 +11,7 @@ from components.csvfilewriter import CSVFILEWRITER
 from utils.common import scroll_once,write_scroll_log
 import asyncio
 
-query = "plumber New York USA"
+
 
 class GoogleMapsScraper():
     def __init__(self,query):

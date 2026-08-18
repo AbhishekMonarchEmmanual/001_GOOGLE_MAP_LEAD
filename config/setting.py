@@ -66,6 +66,11 @@ FEATURES_LOCATOR = ".qty3Ue"
 SCROLL_LOG_FOLDER_NAME = "SCROLLS"
 SCROLL_FILE_NAME = "Scroll.md"
 
+#==========================================================
+#Special Extraction Configuration
+#==========================================================
+SPECIAL_SCROLL_LOG_FOLDER = "Special_Scroll_log"
+SPECIAL_SCROLL_FILE_NAME = "Scroll.md"
 
 #==========================================================
 # Extraction Configuration

@@ -1,14 +1,19 @@
 import asyncio
 
-from pipeline.googlescraper import GoogleMapsScraper
+from pipeline.specialgooglescraper import SpecialGoogleMapsScraper
+
+
+
+query = "med spa Michigan USA"
 
 
 async def main():
-    await asyncio.gather(
-        GoogleMapsScraper('Gym Seattle Washington USA').scrape(),
-        GoogleMapsScraper('Italian Restaurant Boston Massachusetts USA').scrape(),
-        GoogleMapsScraper('Hotels Las Vegas Nevada USA').scrape()
-    )
+
+    scraper = SpecialGoogleMapsScraper(query=query)
+
+    result = await scraper.scrape()
+
+    print(result)
 
 
 if __name__ == "__main__":
