@@ -38,8 +38,10 @@ class BROWSER:
                 "Google Maps loaded successfully."
             )
             self.logger.logger.info(f"PAGE OPENED SUCCESSFULLY: {self.browserconfig.GOOGLE_MAPS_URL}")
+            
             return self.page
+    
+        
         except Exception as e:
             self.logger.logger.exception(ScraperException(error=e, error_details=sys))
             raise ScraperException(error=e, error_details=sys)
-    

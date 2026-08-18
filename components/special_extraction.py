@@ -294,8 +294,40 @@ class SPECIAL_EXTRACTION:
                 try:
                     await card.click()
                     self.logger.logger.info(f"CLICKED -> {businesses['Name']}")
-                    await self.page.wait_for_timeout(5000)
+                    await self.page.wait_for_timeout(CARD_CLICK_TIMEOUT)
                     self.logger.logger.info(f"5 sec wait -> {businesses['Name']}")
+                    panel = self.page.locator(f'div[role="main"][aria-label="{businesses["Name"]}"]')
+                    if await panel.count() > 0 :
+                        self.logger.logger.info(f"PANEL COUNT: {await panel.count()}")
+                        result = await panel.evaluate(
+                            f"""
+                            el => {{
+                                const elements = [el, ...el.querySelectorAll('*')];
+
+                                const scrollable = elements.find(
+                                    e => e.scrollHeight > e.clientHeight
+                                        && getComputedStyle(e).overflowY !== 'visible'
+                                );
+
+                                if (!scrollable) return {{found: false}};
+
+                                scrollable.scrollTop += {Y};
+
+                                return {{
+                                    found: true,
+                                    scrollTop: scrollable.scrollTop,
+                                    scrollHeight: scrollable.scrollHeight,
+                                    clientHeight: scrollable.clientHeight
+                                }};
+                            }}
+                            """
+                        )
+                        self.logger.logger.info(f"SCROLL RESULT: {result}")
+                        await self.page.wait_for_timeout(DETAIL_PANEL_TIMEOUT)
+                        self.logger.logger.info(f"DETAIL PANEL SCROLL INTIATED")
+                    else:
+                        self.logger.logger.info(f"CANT SCROLL")
+                        pass
                     self.logger.logger.info(f"OPEN: card opened -> {businesses['Name']}")
                 except Exception as e:
                     self.logger.logger.info(f"NO CLICK HAPPEN {ScraperException(e,sys)}")

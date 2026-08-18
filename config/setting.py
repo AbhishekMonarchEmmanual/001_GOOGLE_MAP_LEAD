@@ -71,7 +71,11 @@ SCROLL_FILE_NAME = "Scroll.md"
 #==========================================================
 SPECIAL_SCROLL_LOG_FOLDER = "Special_Scroll_log"
 SPECIAL_SCROLL_FILE_NAME = "Scroll.md"
+CARD_CLICK_TIMEOUT = 3000
 
+DETAIL_PANEL_TIMEOUT = 3000
+X = 0
+Y = 500
 #==========================================================
 # Extraction Configuration
 #==========================================================
